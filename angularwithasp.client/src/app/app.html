@@ -1,0 +1,41 @@
+<div class="container">
+
+  <h1>Weather Forecast</h1>
+
+  <p>Weather data fetched from ASP.NET Core Web API</p>
+
+  <button (click)="getForecasts()">
+    Refresh Data
+  </button>
+
+  @if (loading()) {
+  <p>Loading...</p>
+  } @else if (error()) {
+  <p>{{ error() }}</p>
+  } @else {
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Temperature (°C)</th>
+        <th>Temperature (°F)</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (forecast of forecasts(); track forecast.date) {
+      <tr>
+        <td>{{ forecast.date }}</td>
+        <td>{{ forecast.temperatureC }}</td>
+        <td>{{ forecast.temperatureF }}</td>
+        <td>{{ forecast.summary }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  }
+
+</div>
