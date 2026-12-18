@@ -2,6 +2,9 @@
 
   <h1>Weather Forecast</h1>
 
+  <app-weather-summary [forecasts]="forecasts()">
+  </app-weather-summary>
+
   <p>Weather data fetched from ASP.NET Core Web API</p>
 
   <button (click)="getForecasts()">
